@@ -4,7 +4,8 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/autoplay";
-import { Autoplay, Navigation } from "swiper/modules";
+import "swiper/css/effect-fade";
+import { Autoplay, Navigation, EffectFade } from "swiper/modules";
 import img1 from "../assets/imageSlider/slider001.jpg";
 import img2 from "../assets/imageSlider/slider002.jpg";
 import img3 from "../assets/imageSlider/slider003.jpg";
@@ -22,9 +23,17 @@ const PromoBanner: React.FC = () => {
     };
 
     return (
-        <div className="relative">
+        <div
+            className="relative"
+            data-aos="zoom-in-up"
+            data-aos-duration="1000"
+            data-aos-easing="ease-out-cubic"
+        >
             <Swiper
-                modules={[Autoplay, Navigation]}
+                modules={[Autoplay, Navigation, EffectFade]}
+                effect="fade"
+                fadeEffect={{ crossFade: true }}
+                speed={1000}
                 autoplay={{
                     delay: 3000,
                     disableOnInteraction: false,

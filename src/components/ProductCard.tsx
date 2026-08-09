@@ -17,7 +17,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <Card
-      className="relative isolate overflow-hidden flex flex-col justify-end w-full min-w-[160px] aspect-[3/5] duration-300 ease-in-out group rounded-2xl border border-[#c9a227]/40 shadow-md hover:shadow-lg hover:shadow-emerald-950/50"
+      className="relative isolate overflow-hidden flex flex-col justify-end w-full min-w-[160px] aspect-[3/5] duration-300 ease-in-out group rounded-2xl border border-border shadow-md hover:shadow-lg hover:shadow-emerald-950/50"
     >
       {/* Full-height background image */}
       <img
@@ -30,8 +30,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="absolute inset-0 bg-gradient-to-b from-[#08170f]/0 to-[#04100a]/60" />
 
       {/* Price badge */}
-      <div className="absolute top-0 left-0 z-10 rounded-r-full border border-[#c9a227]/50 bg-red-500 backdrop-blur-sm px-2.5 py-1 text-sm font-semibold text-white">
-      តម្លៃ  ${product.price.toFixed(2)}
+      <div className="shine absolute top-0 left-0 z-10 overflow-hidden rounded-r-full bg-red-500 backdrop-blur-sm px-2.5 py-1 text-sm font-semibold text-white">
+        តម្លៃ ${product.price.toFixed(2)}
       </div>
 
       <CardContent className="relative z-10 p-2 pt-0">

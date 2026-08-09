@@ -11,14 +11,6 @@ export interface Product {
   category: string;
 }
 
-// Theme types
-export type Theme = "light" | "dark";
-
-export interface ThemeContextType {
-  theme: Theme;
-  toggleTheme: () => void;
-}
-
 // Component prop types
 export interface ProductCardProps {
   product: Product;

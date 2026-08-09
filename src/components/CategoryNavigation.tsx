@@ -17,23 +17,23 @@ const DEFAULT_CATEGORY = "ទាំងអស់";
 const menuItems: MenuItem[] = [
   {
     label: DEFAULT_CATEGORY,
-    icon: <MdOutlineWindow size={18} />,
-    activeIcon: <MdWindow size={18} />,
+    icon: <MdOutlineWindow size={16} />,
+    activeIcon: <MdWindow size={16} />,
   },
   {
     label: "ពិលឆក់",
-    icon: <RiFlashlightLine size={18} />,
-    activeIcon: <RiFlashlightFill size={18} />,
+    icon: <RiFlashlightLine size={16} />,
+    activeIcon: <RiFlashlightFill size={16} />,
   },
   {
     label: "ពិលភ្លឺខ្លាំង",
-    icon: <PiFlashlightLight size={18} />,
-    activeIcon: <PiFlashlightFill size={18} />,
+    icon: <PiFlashlightLight size={16} />,
+    activeIcon: <PiFlashlightFill size={16} />,
   },
   {
     label: "ដំបងរលាស់",
-    icon: <GiChisel size={18} />,
-    activeIcon: <GiChisel size={18} />,
+    icon: <GiChisel size={16} />,
+    activeIcon: <GiChisel size={16} />,
   },
 ];
 
@@ -66,8 +66,8 @@ const CategoryNavigation = () => {
     <div
       role="tablist"
       aria-label="Product categories"
-      className="flex overflow-x-auto snap-x snap-mandatory space-x-6 px-3 py-3 scrollbar-hide bg-card/50 backdrop-blur-sm [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-16px),transparent)]"
-      data-aos="flip-up"
+      className="flex overflow-x-auto snap-x snap-mandatory space-x-4 px-3 py-3 scrollbar-hide bg-card/50 backdrop-blur-sm [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-16px),transparent)]"
+      data-aos="fade-right"
     >
       {menuItems.map((item, index) => {
         const isActive = activeCategory === item.label;
@@ -85,9 +85,9 @@ const CategoryNavigation = () => {
           >
             <div
               className={cn(
-                "w-16 h-16 flex items-center justify-center rounded-full border border-border transition-all duration-300 ease-out",
+                "w-12 h-12 flex items-center justify-center rounded-full border border-border transition-all duration-300 ease-out",
                 isActive
-                  ? "bg-primary text-primary-foreground scale-105 text-white shadow-md shadow-primary/30"
+                  ? "bg-primary text-primary-foreground scale-105 shadow-md shadow-primary/30"
                   : "bg-card backdrop-blur-sm text-foreground shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] hover:scale-105 active:scale-95"
               )}
             >
@@ -96,20 +96,12 @@ const CategoryNavigation = () => {
 
             <span
               className={cn(
-                "text-sm font-medium transition-colors duration-200",
+                "text-xs font-medium transition-colors duration-200",
                 isActive ? "text-primary" : "text-foreground"
               )}
             >
               {item.label}
             </span>
-
-            <span
-              className={cn(
-                "h-1 rounded-full bg-primary transition-all duration-300 ease-out",
-                isActive ? "w-4 opacity-100" : "w-0 opacity-0"
-              )}
-              aria-hidden="true"
-            />
           </button>
         );
       })}

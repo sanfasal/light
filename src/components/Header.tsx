@@ -3,7 +3,6 @@ import { PHONE_NUMBERS } from "../constants";
 import { formatPhoneNumber } from "../utils/formatPhoneNumber";
 import logos from "../assets/logos.jpg";
 import callIcon from "../assets/icon/call.gif";
-import ThemeToggle from "./ThemeToggle";
 
 const Header: React.FC = () => {
     return (
@@ -26,7 +25,10 @@ const Header: React.FC = () => {
             </div>
 
             {/* Header Section */}
-            <header className="flex w-full justify-between items-center mb-3 px-3 pt-2">
+            <header
+                className="flex w-full justify-between items-center mb-3 px-3 pt-2"
+                data-aos="fade-down"
+            >
                 {/* Logo Section */}
                 <div className="flex items-center">
                     <div className="flex gap-2 items-center">
@@ -44,14 +46,7 @@ const Header: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Theme Toggle - Mobile */}
-                <div className="md:hidden">
-                    <ThemeToggle />
-                </div>
-
                 <div className="hidden md:flex items-center justify-end gap-4">
-                    <ThemeToggle />
-
                     <div className="flex flex-col items-center space-y-1 w-[8%]">
                         <img src={callIcon} alt="Call" className='rounded-full' />
                     </div>

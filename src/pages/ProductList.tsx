@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
+import AOS from "aos";
 
 import ProductCard from "../components/ProductCard";
 import CategoryNavigation from "../components/CategoryNavigation";
@@ -34,6 +35,11 @@ const ProductList: React.FC<ProductListProps> = ({ products }) => {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [selectedCategory]);
+
+  // Re-scan for newly rendered cards when the category filter changes
+  useEffect(() => {
+    AOS.refresh();
+  }, [filteredProducts]);
 
   // Sticky bar shadow when scrolled
   useEffect(() => {
@@ -76,16 +82,18 @@ const ProductList: React.FC<ProductListProps> = ({ products }) => {
               sm:grid-cols-2 
               md:grid-cols-3 
               lg:grid-cols-4 
-              gap-1
+              gap-2
               justify-items-center 
               px-3 
               pb-10
             "
         >
-          {filteredProducts.map((product) => (
+          {filteredProducts.map((product, index) => (
             <div
               key={product.id}
               className="w-full flex justify-center"
+              data-aos="fade-up"
+              data-aos-delay={(index % 4) * 60}
             >
               <ProductCard product={product} />
             </div>
