@@ -40,7 +40,7 @@ const Header: React.FC = () => {
                             />
                         </div>
                         <div>
-                            <h3 className="text-2xl font-semibold text-foreground whitespace-nowrap">SAN SAN</h3>
+                            <h3 className="text-2xl font-semibold text-foreground whitespace-nowrap">Electronic Store</h3>
                             <p className="text-xs text-muted-foreground whitespace-nowrap">@Electronic-store</p>
                         </div>
                     </div>

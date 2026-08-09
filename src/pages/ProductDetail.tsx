@@ -9,8 +9,6 @@ import { ProductDetailProps } from "../types";
 const ProductDetail: React.FC<ProductDetailProps> = ({ products }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  //   const params = new URLSearchParams(location.search);
-  //   const category = params.get("category") || "ទាំងអស់";
 
   const product = products.find((p) => p.id === Number(id));
 
@@ -33,73 +31,84 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ products }) => {
         </button>
       </div>
 
-      <div className="bg-background min-h-screen pb-4">
-        {/* Main Image */}
-        <div className="flex flex-col gap-4">
-          <div className="w-full h-72 flex justify-center items-center mb-4">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-full object-contain cursor-pointer"
-              onClick={() => {
-                setPreviewImage(product.image); // open fullscreen with main image
-                setPreviewOpen(true);
-              }}
-            />
-          </div>
-
-          {/* Thumbnails (subImages only) */}
-          {subImages.length > 0 && (
-            <div className="flex justify-center gap-4 mb-4">
-              {subImages.map((img, idx) => (
-                <img
-                  key={idx}
-                  src={img}
-                  alt={`${product.name} ${idx + 1}`}
-                  className="w-24 h-24 object-cover rounded cursor-pointer border-2 border-border"
-                  onClick={() => {
-                    setPreviewImage(img); // open fullscreen with selected subimage
-                    setPreviewOpen(true);
-                  }}
-                />
-              ))}
+      <div className="bg-background min-h-screen pb-4 md:pt-6">
+        <div className="flex flex-col md:flex-row gap-6">
+          {/* Main Image */}
+          <div className="flex flex-col gap-4 md:w-1/2">
+            <div className="w-full h-72 flex justify-center items-center mb-4">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="w-full h-full object-contain cursor-pointer"
+                onClick={() => {
+                  setPreviewImage(product.image); // open fullscreen with main image
+                  setPreviewOpen(true);
+                }}
+              />
             </div>
-          )}
-        </div>
 
-        {/* Product Info */}
-        <div className="flex flex-col mt-6 px-4">
-          <h1 className="text-2xl font-semibold text-foreground">{product.name}</h1>
-
-          <div className="mt-3 flex items-center gap-3">
-            <p className="text-2xl font-bold text-foreground">${product.price.toFixed(2)}</p>
-            {product.oldPrice && (
-              <p className="text-destructive line-through">
-                ${product.oldPrice.toFixed(2)}
-              </p>
-            )}
-          </div>
-
-          <div className="mt-3">
-            <div className="text-lg flex items-center gap-3 text-foreground">
-              <LiaPhoneVolumeSolid className="text-3xl text-green-600" />
-              <span>
-                {PHONE_NUMBERS.map((num, index) => (
-                  <span key={index}>
-                    <a href={`tel:${num}`} className="text-inherit hover:underline">
-                      {formatPhoneNumber(num)}
-                    </a>
-                    {index < PHONE_NUMBERS.length - 1 ? "/ " : ""}
-                  </span>
+            {/* Thumbnails (subImages only) */}
+            {subImages.length > 0 && (
+              <div className="flex justify-center gap-4 mb-4">
+                {subImages.map((img, idx) => (
+                  <img
+                    key={idx}
+                    src={img}
+                    alt={`${product.name} ${idx + 1}`}
+                    className="w-24 h-24 object-cover rounded cursor-pointer border-2 border-border"
+                    onClick={() => {
+                      setPreviewImage(img); // open fullscreen with selected subimage
+                      setPreviewOpen(true);
+                    }}
+                  />
                 ))}
-              </span>
-            </div>
+              </div>
+            )}
           </div>
 
-          <div className="mt-3 text-muted-foreground">
-            {product.description && (
-              <p className="mt-2 text-muted-foreground">{product.description}</p>
-            )}
+          {/* Product Info */}
+          <div className="flex flex-col mt-6 md:mt-0 px-4 md:w-1/2">
+            <h1 className="text-2xl font-semibold text-foreground">
+              {product.name}
+            </h1>
+
+            <div className="mt-3 flex items-center gap-3">
+              <p className="text-2xl font-bold text-foreground">
+                <span className="font-normal">តម្លៃ:</span> ${product.price.toFixed(2)}
+              </p>
+              {product.oldPrice && (
+                <p className="text-destructive line-through">
+                  ${product.oldPrice.toFixed(2)}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-3">
+              <div className="text-lg flex items-center gap-3 text-foreground">
+                <LiaPhoneVolumeSolid className="text-3xl text-green-600" />
+                <span>
+                  {PHONE_NUMBERS.map((num, index) => (
+                    <span key={index}>
+                      <a
+                        href={`tel:${num}`}
+                        className="text-inherit hover:underline"
+                      >
+                        {formatPhoneNumber(num)}
+                      </a>
+                      {index < PHONE_NUMBERS.length - 1 ? "/ " : ""}
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-3 text-muted-foreground">
+              {product.description && (
+                <p className="mt-2 text-muted-foreground">
+                  {product.description}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -107,7 +116,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ products }) => {
       {/* Fullscreen Preview */}
       {previewOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-90 flex flex-col justify-center items-center z-50 p-4"
+          className="fixed inset-0 bg-black/90 flex flex-col justify-center items-center z-50 p-4"
           onClick={() => setPreviewOpen(false)}
         >
           {/* Close Icon */}
@@ -126,22 +135,15 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ products }) => {
           />
 
           {/* Thumbnails in Preview (main + subImages) */}
-          <div
-            className="flex gap-4"
-            style={{
-              overflowX: "auto",
-              msOverflowStyle: "none",     // IE and Edge
-              scrollbarWidth: "none",      // Firefox
-              //   WebkitOverflowScrolling: "touch"
-            }}
-          >
+          <div className="flex gap-4 overflow-x-auto scrollbar-hide">
             {[product.image, ...subImages].map((img, idx) => (
               <img
                 key={idx}
                 src={img}
                 alt={`${product.name} ${idx + 1}`}
-                className={`w-24 h-24 object-contain rounded cursor-pointer border-2 ${previewImage === img ? "border-primary" : "border-border"
-                  }`}
+                className={`w-24 h-24 object-contain rounded cursor-pointer border-2 ${
+                  previewImage === img ? "border-primary" : "border-border"
+                }`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setPreviewImage(img);
@@ -149,7 +151,6 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ products }) => {
               />
             ))}
           </div>
-
         </div>
       )}
     </div>
